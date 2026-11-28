@@ -34,6 +34,8 @@ public class AutoShootSecond extends LinearOpMode {
 
         sleep(15000);
         subSystem.startLauncher();
+        subSystem.startPass();
+        sleep(10000);
 
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d())
                 .forward(5)
