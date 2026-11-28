@@ -29,6 +29,9 @@ public class AutoShootFirstFlower extends LinearOpMode {
         SubSystem subSystem = new SubSystem();
         subSystem.init(hardwareMap, drive);
 
+        Pose2d poseEstimate = drive.getPoseEstimate();
+
+
 
 
         if (isStopRequested()) return;
@@ -38,12 +41,12 @@ public class AutoShootFirstFlower extends LinearOpMode {
         subSystem.startPass();
         sleep(10000);
 
-        Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .back(20)
                 .build();
         drive.followTrajectory(trajectory0);
 
-        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .splineTo(new Vector2d(15, 10), Math.toRadians(270))
                 .build();
         drive.followTrajectory(trajectory);
@@ -51,21 +54,21 @@ public class AutoShootFirstFlower extends LinearOpMode {
         subSystem.startIntake();
         sleep(4000);
 
-        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .back(5)
                 .build();
 
         drive.turn(Math.toRadians(0));
         drive.followTrajectory(trajectory2);
 
-        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(15)
                 .build();
 
         drive.followTrajectory(trajectory3);
         drive.turn(Math.toRadians(270));
 
-        Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(10)
                 .back (5)
                 .build();

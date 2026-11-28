@@ -28,6 +28,9 @@ public class AutoShootSecond extends LinearOpMode {
         SubSystem subSystem = new SubSystem();
         subSystem.init(hardwareMap, drive);
 
+        Pose2d poseEstimate = drive.getPoseEstimate();
+
+
 
         if (isStopRequested()) return;
         waitForStart();
@@ -37,7 +40,7 @@ public class AutoShootSecond extends LinearOpMode {
         subSystem.startPass();
         sleep(10000);
 
-        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(5)
                 .build();
 
@@ -45,7 +48,7 @@ public class AutoShootSecond extends LinearOpMode {
 
         drive.turn(Math.toRadians(90));
 
-        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(15)
                 .back(5)
                 .build();

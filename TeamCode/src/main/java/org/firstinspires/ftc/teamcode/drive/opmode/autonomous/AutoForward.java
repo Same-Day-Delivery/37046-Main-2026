@@ -28,6 +28,8 @@ public class AutoForward extends LinearOpMode {
         SubSystem subSystem = new SubSystem();
         subSystem.init(hardwareMap, drive);
 
+        Pose2d poseEstimate = drive.getPoseEstimate();
+
 
 
         if (isStopRequested()) return;
