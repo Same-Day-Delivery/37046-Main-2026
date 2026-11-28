@@ -29,6 +29,8 @@ public class AutoShootFirstCorner extends LinearOpMode {
         SubSystem subSystem = new SubSystem();
         subSystem.init(hardwareMap, drive);
 
+        Pose2d poseEstimate = drive.getPoseEstimate();
+
 
 
         if (isStopRequested()) return;
@@ -38,33 +40,35 @@ public class AutoShootFirstCorner extends LinearOpMode {
         subSystem.startPass();
         sleep(10000);
 
-        Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(5)
                 .build();
         drive.followTrajectory(trajectory0);
 
-        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .splineTo(new Vector2d(10, 10), Math.toRadians(180))
                 .build();
         drive.followTrajectory(trajectory);
 
         subSystem.startIntake();
+
+
         sleep(4000);
 
-        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .splineTo(new Vector2d(5, 5), Math.toRadians(0))
                 .build();
         drive.followTrajectory(trajectory2);
 
 
-        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(20)
                 .build();
 
         drive.followTrajectory(trajectory3);
         drive.turn(Math.toRadians(270));
 
-        Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d())
+        Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(5)
                 .back(5)
                 .build();
