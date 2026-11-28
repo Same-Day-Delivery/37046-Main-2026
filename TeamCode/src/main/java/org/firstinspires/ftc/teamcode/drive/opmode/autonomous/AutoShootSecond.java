@@ -40,15 +40,15 @@ public class AutoShootSecond extends LinearOpMode {
                 .build();
 
         drive.followTrajectory(trajectory);
+
         drive.turn(Math.toRadians(90));
 
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d())
-                .forward(10)
+                .forward(15)
                 .back(5)
                 .build();
-
-
         drive.followTrajectory(trajectory2);
+
 
 
 
