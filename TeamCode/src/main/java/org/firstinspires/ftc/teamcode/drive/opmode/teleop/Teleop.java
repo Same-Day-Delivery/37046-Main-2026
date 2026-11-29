@@ -76,10 +76,6 @@ public class Teleop extends LinearOpMode {
             }
 
             if(gamepad2.rightBumperWasPressed()||gamepad1.rightBumperWasPressed()){
-                intakeReverse = !intakeReverse;
-            }
-
-            if (intakeReverse) {
                 subSystem.reverseIntake();
             } else if (intake){
                 subSystem.startIntake();
