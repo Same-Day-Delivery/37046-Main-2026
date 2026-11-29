@@ -47,7 +47,7 @@ public class AutoShootSecondFlower extends LinearOpMode {
 
         drive.followTrajectory(trajectory0);
 
-        drive.turn(Math.toRadians(90));
+        drive.turn(90);
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(10)
                 .build();

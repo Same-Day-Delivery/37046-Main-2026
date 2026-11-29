@@ -67,7 +67,7 @@ public class AutoShootFirstCorner extends LinearOpMode {
                 .build();
 
         drive.followTrajectory(trajectory3);
-        drive.turn(Math.toRadians(270));
+        drive.turn(270);
 
         Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(20)

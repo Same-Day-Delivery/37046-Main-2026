@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.roadrunner.drive.Drive;
 import com.acmerobotics.roadrunner.geometry.Pose2d;
 import com.qualcomm.hardware.dfrobot.HuskyLens;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
@@ -58,8 +59,8 @@ public class SubSystem {
         Intake.setDirection(DcMotorEx.Direction.FORWARD);
         Launcher.setDirection(DcMotorEx.Direction.FORWARD);
 
-        Intake.setPower(0.01);
-        Launcher.setPower(0.01);
+        Intake.setPower(0.0);
+        Launcher.setPower(0.0);
 
         Pass = hardwareMap.get(CRServo.class, "Pass");
         funnelLeft = hardwareMap.get(CRServo.class, "funnelLeft");
@@ -125,6 +126,9 @@ public class SubSystem {
     public void reverseIntake() {
         intakeReverse = !intakeReverse;
         Intake.setPower(-1.0);
+        stopPass();
+        Pass.setDirection(CRServo.Direction.FORWARD);
+        Pass.setPower(1);
     }
 
     // Launcher
@@ -147,6 +151,7 @@ public class SubSystem {
     // Passthrough
 
     public void startPass() {
+        Pass.setDirection(CRServo.Direction.REVERSE);
         Pass.setPower(1.0);
         passOn = true;
     }
