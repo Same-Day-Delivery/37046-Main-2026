@@ -39,30 +39,43 @@ public class AutoShootSecondFlower extends LinearOpMode {
         subSystem.startPass();
         sleep(10000);
 
+        Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
+                .forward(3)
+                .build();
+
+        drive.followTrajectory(trajectory0);
+
+        drive.turn(Math.toRadians(90));
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .back(5)
+                .forward(3)
                 .build();
 
         drive.followTrajectory(trajectory);
 
-        drive.turn(Math.toRadians(90));
-        subSystem.startIntake();
-
-        drive.turn(Math.toRadians(0));
-
+        drive.turn(Math.toRadians(180));
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(5)
                 .build();
 
+        subSystem.startIntake();
+
         drive.followTrajectory(trajectory2);
+
+
+        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
+                .back(5)
+                .build();
+
+        drive.followTrajectory(trajectory3);
 
         drive.turn(Math.toRadians(90));
 
-        Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
+        Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
                 .forward(15)
                 .back(5)
                 .build();
-        drive.followTrajectory(trajectory3);
+
+        drive.followTrajectory(trajectory4);
 
 
 

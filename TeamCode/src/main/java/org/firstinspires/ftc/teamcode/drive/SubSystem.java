@@ -47,7 +47,7 @@ public class SubSystem {
     boolean launcherOn = false;
     boolean passOn = false;
 
-    double launcherTargetSpeed = 1250;
+    double launcherTargetSpeed = 1150;
 
     public void init(HardwareMap hardwareMap, Drive drive) {
         this.drive = drive;
