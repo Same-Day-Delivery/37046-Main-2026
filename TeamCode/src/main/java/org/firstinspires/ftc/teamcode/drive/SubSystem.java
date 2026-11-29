@@ -126,7 +126,6 @@ public class SubSystem {
     public void reverseIntake() {
         intakeReverse = !intakeReverse;
         Intake.setPower(-1.0);
-        stopPass();
         Pass.setDirection(CRServo.Direction.FORWARD);
         Pass.setPower(1);
     }
