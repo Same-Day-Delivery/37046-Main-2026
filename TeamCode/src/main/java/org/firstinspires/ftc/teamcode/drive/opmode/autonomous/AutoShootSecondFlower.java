@@ -42,21 +42,21 @@ public class AutoShootSecondFlower extends LinearOpMode {
         sleep(10000);
 
         Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(3)
+                .forward(10)
                 .build();
 
         drive.followTrajectory(trajectory0);
 
         drive.turn(Math.toRadians(90));
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(3)
+                .forward(10)
                 .build();
 
         drive.followTrajectory(trajectory);
 
         drive.turn(Math.toRadians(180));
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(5)
+                .forward(20)
                 .build();
 
         subSystem.startIntake();
@@ -65,7 +65,7 @@ public class AutoShootSecondFlower extends LinearOpMode {
 
 
         Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .back(5)
+                .back(20)
                 .build();
 
         drive.followTrajectory(trajectory3);
@@ -73,8 +73,8 @@ public class AutoShootSecondFlower extends LinearOpMode {
         drive.turn(Math.toRadians(90));
 
         Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(15)
-                .back(5)
+                .forward(50)
+                .back(10)
                 .build();
 
         drive.followTrajectory(trajectory4);

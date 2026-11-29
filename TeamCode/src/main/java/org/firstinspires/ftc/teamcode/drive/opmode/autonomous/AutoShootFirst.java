@@ -40,28 +40,28 @@ public class AutoShootFirst extends LinearOpMode {
         subSystem.startPass();
         sleep(10000);
         Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(5)
+                .forward(20)
                 .build();
         drive.followTrajectory(trajectory0);
 
         drive.turn(Math.toRadians(270));
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(5)
+                .forward(20)
                 .build();
 
         drive.followTrajectory(trajectory);
         drive.turn(Math.toRadians(0));
 
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(10)
+                .forward(50)
                 .build();
 
         drive.followTrajectory(trajectory2);
         drive.turn(Math.toRadians(270));
 
         Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(5)
-                .back(5)
+                .forward(20)
+                .back(10)
                 .build();
 
         drive.followTrajectory(trajectory3);

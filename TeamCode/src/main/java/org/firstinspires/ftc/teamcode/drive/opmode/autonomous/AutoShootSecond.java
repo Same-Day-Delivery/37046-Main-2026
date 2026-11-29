@@ -42,7 +42,7 @@ public class AutoShootSecond extends LinearOpMode {
         sleep(10000);
 
         Trajectory trajectory = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(5)
+                .forward(20)
                 .build();
 
         drive.followTrajectory(trajectory);
@@ -50,8 +50,8 @@ public class AutoShootSecond extends LinearOpMode {
         drive.turn(Math.toRadians(90));
 
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(15)
-                .back(5)
+                .forward(75)
+                .back(10)
                 .build();
         drive.followTrajectory(trajectory2);
 

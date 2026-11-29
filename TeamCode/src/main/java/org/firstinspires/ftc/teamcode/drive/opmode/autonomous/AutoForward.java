@@ -35,7 +35,7 @@ public class AutoForward extends LinearOpMode {
         if (isStopRequested()) return;
         waitForStart();
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d())
-                .forward(5)
+                .forward(20)
                 .build();
         drive.followTrajectory(trajectory2);
     }

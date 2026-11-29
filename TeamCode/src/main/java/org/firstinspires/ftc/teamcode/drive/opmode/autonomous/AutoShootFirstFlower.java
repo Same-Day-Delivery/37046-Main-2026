@@ -56,22 +56,22 @@ public class AutoShootFirstFlower extends LinearOpMode {
         sleep(4000);
 
         Trajectory trajectory2 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .back(5)
+                .back(20)
                 .build();
 
         drive.turn(Math.toRadians(0));
         drive.followTrajectory(trajectory2);
 
         Trajectory trajectory3 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(15)
+                .forward(75)
                 .build();
 
         drive.followTrajectory(trajectory3);
         drive.turn(Math.toRadians(270));
 
         Trajectory trajectory4 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
-                .forward(10)
-                .back (5)
+                .forward(50)
+                .back (10)
                 .build();
 
         drive.followTrajectory(trajectory4);
