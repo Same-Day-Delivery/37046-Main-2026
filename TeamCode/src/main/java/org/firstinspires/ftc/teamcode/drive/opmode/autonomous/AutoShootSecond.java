@@ -37,6 +37,7 @@ public class AutoShootSecond extends LinearOpMode {
 
         sleep(15000);
         subSystem.startLauncher();
+        sleep(500);
         subSystem.startPass();
         sleep(10000);
 

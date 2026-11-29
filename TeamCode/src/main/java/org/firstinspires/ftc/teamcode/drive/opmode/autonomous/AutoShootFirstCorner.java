@@ -37,6 +37,7 @@ public class AutoShootFirstCorner extends LinearOpMode {
         waitForStart();
 
         subSystem.startLauncher();
+        sleep(500);
         subSystem.startPass();
         sleep(10000);
 

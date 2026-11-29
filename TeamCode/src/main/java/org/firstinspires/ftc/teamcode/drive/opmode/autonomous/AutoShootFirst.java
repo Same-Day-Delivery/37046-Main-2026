@@ -36,6 +36,7 @@ public class AutoShootFirst extends LinearOpMode {
         waitForStart();
 
         subSystem.startLauncher();
+        sleep(500);
         subSystem.startPass();
         sleep(10000);
         Trajectory trajectory0 = drive.trajectoryBuilder(new Pose2d(poseEstimate.getX(), poseEstimate.getY(), poseEstimate.getHeading()))
